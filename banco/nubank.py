@@ -1,4 +1,5 @@
 import random
+import time
 
 # Função 1: Gerar clientes
 def gerar_clientes():
@@ -37,15 +38,26 @@ def analisar_transacoes(clientes):
 
 # Função 4: Imprimir transações
 def imprimir_transacoes(analise_clientes):
+    total_validas = 0
+    total_invalidas = 0
     for idx, (contador, transacoes) in enumerate(analise_clientes):
-        print(f"\nCliente {idx+1}:")
-        print(f"Número de transações analisadas: {contador}")
-        print(f"Transações válidas: {transacoes}")
+        validas = len(transacoes)
+        invalidas = contador - validas
+        total_validas += validas
+        total_invalidas += invalidas
+        print(f"Cliente {idx+1}: {transacoes}")
+        print(f"Número de transações: {contador} (válidas: {validas}, inválidas: {invalidas})")
+    print(f"\nTotais: válidas={total_validas}, inválidas={total_invalidas}")
 
 # Função principal
 def main():
+    inicio = time.perf_counter()
     clientes = gerar_clientes()
     analise_clientes = analisar_transacoes(clientes)
     imprimir_transacoes(analise_clientes)
+    fim = time.perf_counter()
+    tempo_total = fim - inicio
+    print(f"O programa demorou: {tempo_total:.4f} segundos")
 
 main()
+
